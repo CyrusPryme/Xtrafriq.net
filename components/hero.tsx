@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button"
+import { PmpValidityLogos } from "@/components/pmp-validity-logos"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import Image from "next/image"
 import { positioningPhrase, primaryPositioning } from "@/lib/site"
@@ -55,7 +56,7 @@ export function Hero() {
             </p>
 
             <ul className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2 mb-8 text-sm text-muted-foreground">
-              {["PM-led delivery", "Technology systems", "50+ projects shipped"].map((item) => (
+              {["PMP®-certified delivery", "Technology systems", "50+ projects shipped"].map((item) => (
                 <li key={item} className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
                   {item}
@@ -76,6 +77,8 @@ export function Hero() {
             </div>
 
             <div className="text-left">
+              <p className="text-xs text-muted-foreground uppercase tracking-widest mb-3">Certified delivery</p>
+              <PmpValidityLogos size="sm" className="justify-center lg:justify-start mb-6" />
               <p className="text-xs text-muted-foreground uppercase tracking-widest mb-3">Trusted by</p>
               <div className="flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-1">
                 {trust.map((name) => (

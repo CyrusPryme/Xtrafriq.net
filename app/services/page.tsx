@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { JsonLd } from "@/components/json-ld"
 import { breadcrumbJsonLd, servicesCatalogJsonLd } from "@/lib/json-ld"
+import { PmpValidityLogos } from "@/components/pmp-validity-logos"
 import { SERVICES } from "@/lib/services"
 import { pageMetadata } from "@/lib/site"
 
@@ -32,10 +33,11 @@ export default function ServicesPage() {
             <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4 text-balance">
               Services built for modern product teams
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
+            <p className="text-lg text-muted-foreground leading-relaxed text-pretty mb-6">
               Xtrafriq Tech Consult helps organisations design, build, and scale digital products with product
               management at the core.
             </p>
+            <PmpValidityLogos size="sm" showLabel />
           </div>
 
           <div className="mt-14 grid md:grid-cols-2 gap-6">

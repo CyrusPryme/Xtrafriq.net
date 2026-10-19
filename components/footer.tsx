@@ -1,5 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
+import { PmpValidityLogos } from "@/components/pmp-validity-logos"
+import { founder } from "@/lib/credentials"
 import { FOOTER_SERVICES } from "@/lib/services"
 import { primaryPositioning, site } from "@/lib/site"
 
@@ -22,6 +24,12 @@ export function Footer() {
             <p className="text-background/70 leading-relaxed max-w-sm">
               Product Management & Technology Consulting Company. {primaryPositioning}
             </p>
+            <div className="mt-4 flex flex-col gap-3">
+              <p className="text-sm text-background/70">
+                Led by {founder.nameWithCredential}
+              </p>
+              <PmpValidityLogos size="sm" />
+            </div>
             <p className="mt-4 text-sm text-background/70">
               <a href={`mailto:${site.contactEmail}`} className="hover:text-background transition-colors">
                 {site.contactEmail}
@@ -81,6 +89,9 @@ export function Footer() {
         <div className="border-t border-background/10 mt-10 sm:mt-12 pt-6 sm:pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-background/50 text-sm">
             © {new Date().getFullYear()} Xtrafriq Tech Consult. All rights reserved.
+            <span className="block mt-1 text-background/40">
+              PMP® is a registered mark of the Project Management Institute, Inc.
+            </span>
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="text-background/50 hover:text-background transition-colors text-sm">

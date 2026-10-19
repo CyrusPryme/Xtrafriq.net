@@ -1,4 +1,7 @@
+import { PmpBadge } from "@/components/pmp-badge"
+import { PmpValidityLogos } from "@/components/pmp-validity-logos"
 import { ServiceDetailPage } from "@/components/service-detail"
+import { founder } from "@/lib/credentials"
 import { pageMetadata } from "@/lib/site"
 
 export const metadata = pageMetadata({
@@ -49,6 +52,21 @@ export default function ProjectManagementPage() {
             A delivery plan with milestones, governance, and reporting—plus an automation roadmap for removing
             bottlenecks and improving coordination using modern tools and AI.
           </p>
+        </div>
+      </div>
+      <div className="mt-8 p-6 rounded-2xl border border-border bg-card/60">
+        <div className="grid sm:grid-cols-[1fr_auto] gap-6 items-center">
+          <div>
+            <h2 className="text-lg font-semibold text-foreground mb-2">
+              Led by {founder.nameWithCredential}
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Project leadership is certified to the {founder.pmpTitle} standard from the{" "}
+              {founder.pmpIssuer}. Verify the credential on Credly.
+            </p>
+            <PmpValidityLogos size="sm" />
+          </div>
+          <PmpBadge className="justify-self-center sm:justify-self-end" />
         </div>
       </div>
     </ServiceDetailPage>

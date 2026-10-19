@@ -1,4 +1,5 @@
 import { Building2, Globe, Layers, Users } from "lucide-react"
+import { PmpValidityLogos } from "@/components/pmp-validity-logos"
 import { SITE_METRICS } from "@/lib/site-metrics"
 
 const metricIcons = [Layers, Building2, Globe, Users] as const
@@ -33,6 +34,9 @@ export function ProofMetrics() {
               </div>
             )
           })}
+        </div>
+        <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 rounded-2xl border border-border/60 bg-card/50 px-4 py-3">
+          <PmpValidityLogos size="sm" showLabel />
         </div>
       </div>
     </section>

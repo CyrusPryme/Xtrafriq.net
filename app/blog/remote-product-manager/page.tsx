@@ -56,7 +56,7 @@ export default function RemoteProductManagerPost() {
             <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground border-b border-border pb-8">
               <span className="flex items-center gap-2">
                 <User className="w-4 h-4" />
-                Xtrafriq Team
+                {post.author}
               </span>
               <span className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" />

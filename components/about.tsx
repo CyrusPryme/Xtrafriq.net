@@ -1,6 +1,9 @@
 import { CheckCircle2, Heart } from "lucide-react"
 import Image from "next/image"
 import { CompanyProfileDownloads } from "@/components/company-profile-downloads"
+import { PmpBadge } from "@/components/pmp-badge"
+import { PmpValidityLogos } from "@/components/pmp-validity-logos"
+import { founder } from "@/lib/credentials"
 import { companyIdentity, positioningPhrase, primaryPositioning } from "@/lib/site"
 
 const charityImages = [
@@ -66,6 +69,35 @@ export function About() {
             Agile frameworks that improve delivery predictability, and training 200+ African 
             entrepreneurs in digital growth strategies.
           </p>
+
+          <div className="mb-8 p-6 rounded-2xl border border-border bg-card/60">
+            <div className="grid sm:grid-cols-[1fr_auto] gap-6 items-start">
+              <div>
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary mb-3">
+                  Leadership
+                </span>
+                <h2 className="text-xl font-semibold text-foreground mb-1">
+                  {founder.nameWithCredential}
+                </h2>
+                <p className="text-sm text-muted-foreground mb-3">{founder.role}, Xtrafriq Tech Consult</p>
+                <PmpValidityLogos size="sm" className="mb-4" />
+                <p className="text-muted-foreground text-sm leading-relaxed mb-3">
+                  {founder.name} holds the globally recognized {founder.pmpTitle}, issued by the{" "}
+                  {founder.pmpIssuer}. Delivery is led to PMI project-management standards—initiating,
+                  planning, executing, monitoring, and closing work with clear accountability.
+                </p>
+                <a
+                  href={founder.pmpVerifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-primary hover:underline"
+                >
+                  Verify the PMP® credential on Credly
+                </a>
+              </div>
+              <PmpBadge className="justify-self-center sm:justify-self-end shrink-0" />
+            </div>
+          </div>
 
           <div className="grid sm:grid-cols-2 gap-4 mb-8">
             {values.map((value) => (

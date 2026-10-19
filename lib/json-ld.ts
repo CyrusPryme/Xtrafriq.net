@@ -1,5 +1,6 @@
 import { allPosts, type BlogPost } from "@/lib/blog-posts"
 import { SERVICES, type ServiceCatalogItem } from "@/lib/services"
+import { founder } from "@/lib/credentials"
 import {
   absoluteUrl,
   defaultDescription,
@@ -11,6 +12,10 @@ import {
   siteUrl,
   toIsoDate,
 } from "@/lib/site"
+
+export function founderId(): string {
+  return `${siteUrl}/#founder`
+}
 
 function socialProfiles(): string[] {
   return [
@@ -63,8 +68,34 @@ export function organizationJsonLd() {
       areaServed: "GH",
       availableLanguage: ["English"],
     },
+    founder: { "@id": founderId() },
+    employee: { "@id": founderId() },
     knowsAbout: SERVICES.map((service) => service.title),
     ...(sameAs.length ? { sameAs } : {}),
+  }
+}
+
+export function founderJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": founderId(),
+    name: founder.name,
+    honorificSuffix: founder.credential,
+    jobTitle: founder.role,
+    worksFor: { "@id": organizationId() },
+    affiliation: { "@id": organizationId() },
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      name: founder.pmpTitle,
+      credentialCategory: "Professional Certification",
+      recognizedBy: {
+        "@type": "Organization",
+        name: founder.pmpIssuer,
+      },
+      url: founder.pmpVerifyUrl,
+    },
+    url: founder.pmpVerifyUrl,
   }
 }
 
@@ -139,7 +170,12 @@ export function blogPostingJsonLd(post: BlogPost) {
     image: [imageUrl],
     datePublished: toIsoDate(post.publishedAt),
     dateModified: toIsoDate(post.updatedAt ?? post.publishedAt),
-    author: { "@type": "Organization", name: post.author, url: siteUrl },
+    author: {
+      "@type": "Person",
+      "@id": founderId(),
+      name: post.author,
+      honorificSuffix: founder.credential,
+    },
     publisher: {
       "@type": "Organization",
       "@id": organizationId(),

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Mail, MapPin, Phone, Send, Loader2, CheckCircle2 } from "lucide-react"
+import { founder } from "@/lib/credentials"
 import { site } from "@/lib/site"
 
 export function Contact() {
@@ -122,7 +123,7 @@ export function Contact() {
                 attention to detail. We bring all three to every project.{"\""}
               </p>
               <div className="mt-4 text-sm font-medium text-foreground">
-                — The Xtrafriq Team
+                — {founder.nameWithCredential}
               </div>
             </div>
           </div>

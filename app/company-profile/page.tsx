@@ -2,6 +2,9 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { CompanyProfileDownloads } from "@/components/company-profile-downloads"
 import { JsonLd } from "@/components/json-ld"
+import { PmpBadge } from "@/components/pmp-badge"
+import { PmpValidityLogos } from "@/components/pmp-validity-logos"
+import { founder } from "@/lib/credentials"
 import { breadcrumbJsonLd } from "@/lib/json-ld"
 import { pageMetadata } from "@/lib/site"
 
@@ -34,10 +37,31 @@ export default function CompanyProfilePage() {
           <p className="text-muted-foreground text-lg leading-relaxed mb-2">
             Xtrafriq Tech Consult is a Product Management & Technology Consulting Company.
           </p>
-          <p className="text-muted-foreground leading-relaxed mb-10">
+          <p className="text-muted-foreground leading-relaxed mb-8">
             We design, build and deliver digital products and technology systems that help organisations
             operate, grow and scale. Use these documents for tenders, proposals, and partnership conversations.
           </p>
+          <div className="mb-10 p-6 rounded-2xl border border-border bg-card/60">
+            <div className="grid sm:grid-cols-[1fr_auto] gap-6 items-center">
+              <div>
+                <h2 className="text-lg font-semibold text-foreground mb-1">{founder.nameWithCredential}</h2>
+                <p className="text-sm text-muted-foreground mb-3">{founder.role}</p>
+                <PmpValidityLogos size="sm" className="mb-3" />
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Delivery is led by a {founder.pmpTitle}.{" "}
+                  <a
+                    href={founder.pmpVerifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary font-medium hover:underline"
+                  >
+                    Verify on Credly
+                  </a>
+                </p>
+              </div>
+              <PmpBadge className="justify-self-center sm:justify-self-end" />
+            </div>
+          </div>
           <CompanyProfileDownloads compact heading="Downloadable profiles" />
         </div>
       </main>

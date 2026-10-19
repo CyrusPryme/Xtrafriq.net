@@ -5,7 +5,8 @@ import { Analytics } from "@vercel/analytics/next"
 import { AuthProvider } from "@/components/auth-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { JsonLd } from "@/components/json-ld"
-import { organizationJsonLd, websiteJsonLd } from "@/lib/json-ld"
+import { founderJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/json-ld"
+import { founder } from "@/lib/credentials"
 import { defaultDescription, defaultTitle, siteName, siteUrl, socialImage } from "@/lib/site"
 import "./globals.css"
 
@@ -23,8 +24,11 @@ export const metadata: Metadata = {
   },
   description: defaultDescription,
   applicationName: siteName,
-  authors: [{ name: siteName, url: siteUrl }],
-  creator: siteName,
+  authors: [
+    { name: founder.nameWithCredential, url: siteUrl },
+    { name: siteName, url: siteUrl },
+  ],
+  creator: founder.nameWithCredential,
   publisher: siteName,
   category: "technology",
   icons: {
@@ -68,6 +72,7 @@ export default function RootLayout({
     <html lang="en" className={`${geist.variable} ${geistMono.variable} ${syne.variable}`} suppressHydrationWarning>
       <body className={`${geist.className} antialiased`}>
         <JsonLd id="ld-org" data={organizationJsonLd()} />
+        <JsonLd id="ld-founder" data={founderJsonLd()} />
         <JsonLd id="ld-website" data={websiteJsonLd()} />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <AuthProvider>
