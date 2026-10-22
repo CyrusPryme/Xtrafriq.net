@@ -46,7 +46,7 @@ export function PmpCredentialMark({
       title={`Verify ${founder.pmpTitle} on Credly`}
     >
       <Image
-        src={founder.pmpImage}
+        src={founder.pmpDigitalBadge}
         alt={`${founder.pmpTitle} badge — ${founder.nameWithCredential}`}
         width={size}
         height={size}

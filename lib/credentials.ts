@@ -9,6 +9,7 @@ export const founder = {
   pmpBadgeId: "c2a3bfa6-2742-4fb7-afe0-42e800d664c9",
   pmpVerifyUrl: "https://www.credly.com/badges/c2a3bfa6-2742-4fb7-afe0-42e800d664c9/public_url",
   pmpImage: "/credentials/pmp-certified.jpg",
+  pmpDigitalBadge: "/credentials/pmp-badge.png",
   pmiLogo: "/credentials/pmi-logo.jpg",
   pmiUrl: "https://www.pmi.org",
 } as const

@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils"
 
 type Size = "sm" | "md" | "lg"
 
-const sizes: Record<Size, { pmp: number; pmi: number }> = {
-  sm: { pmp: 44, pmi: 40 },
-  md: { pmp: 64, pmi: 56 },
-  lg: { pmp: 88, pmi: 80 },
+const sizes: Record<Size, { badge: number; pmp: number; pmi: number }> = {
+  sm: { badge: 44, pmp: 44, pmi: 40 },
+  md: { badge: 64, pmp: 64, pmi: 56 },
+  lg: { badge: 88, pmp: 88, pmi: 80 },
 }
 
 export function PmpValidityLogos({
@@ -23,6 +23,21 @@ export function PmpValidityLogos({
 
   return (
     <div className={cn("flex items-center gap-3", className)}>
+      <a
+        href={founder.pmpVerifyUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={`Verify ${founder.pmpTitle} on Credly`}
+        className="shrink-0 rounded-full bg-white p-0.5"
+      >
+        <Image
+          src={founder.pmpDigitalBadge}
+          alt={`${founder.pmpTitle} digital badge — ${founder.nameWithCredential}`}
+          width={dim.badge}
+          height={dim.badge}
+          className="object-contain"
+        />
+      </a>
       <a
         href={founder.pmpVerifyUrl}
         target="_blank"
