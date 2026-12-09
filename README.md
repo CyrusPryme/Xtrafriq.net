@@ -67,6 +67,7 @@ npm start
 | `RESEND_FROM_EMAIL` | No | Custom "from" address (verify domain first) |
 | `NEXT_PUBLIC_SITE_URL` | No | Canonical site URL for metadata, sitemap, and OG tags. Defaults to the current Vercel host. Set to `https://xtrafriq.com` only after that domain resolves. |
 | `NEXT_PUBLIC_CONTACT_PHONE` | No | Contact phone number |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | No | Google Analytics 4 ID (`G-XXXXXXXX`). The tag is omitted until this is set. |
 
 ## Project Structure
 
