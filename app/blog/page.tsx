@@ -9,9 +9,9 @@ import { blogJsonLd, breadcrumbJsonLd } from "@/lib/json-ld"
 import { pageMetadata } from "@/lib/site"
 
 export const metadata = pageMetadata({
-  title: "Product & Delivery Insights",
+  title: "Insights",
   description:
-    "Writing on product management, project delivery, and building digital products and technology systems that help organisations operate, grow and scale.",
+    "Notes on product management, project delivery, and building digital products—from an Accra Product Management & Technology Consulting Company.",
   path: "/blog",
 })
 

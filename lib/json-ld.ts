@@ -1,4 +1,5 @@
 import { allPosts, type BlogPost } from "@/lib/blog-posts"
+import { COMPANY_PROFILE_DOCS } from "@/lib/company-profile"
 import { SERVICES, type ServiceCatalogItem } from "@/lib/services"
 import { founder } from "@/lib/credentials"
 import {
@@ -70,7 +71,24 @@ export function organizationJsonLd() {
     },
     founder: { "@id": founderId() },
     employee: { "@id": founderId() },
-    knowsAbout: SERVICES.map((service) => service.title),
+    knowsAbout: [
+      "Product management",
+      "Technology consulting",
+      "Project management",
+      ...SERVICES.map((service) => service.title),
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${siteName} consulting services`,
+      itemListElement: SERVICES.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          url: absoluteUrl(service.href),
+        },
+      })),
+    },
     ...(sameAs.length ? { sameAs } : {}),
   }
 }
@@ -85,6 +103,9 @@ export function founderJsonLd() {
     jobTitle: founder.role,
     worksFor: { "@id": organizationId() },
     affiliation: { "@id": organizationId() },
+    url: absoluteUrl("/about"),
+    sameAs: [founder.pmpVerifyUrl],
+    knowsAbout: ["Product management", "Project management", "Technology consulting"],
     hasCredential: {
       "@type": "EducationalOccupationalCredential",
       name: founder.pmpTitle,
@@ -92,10 +113,30 @@ export function founderJsonLd() {
       recognizedBy: {
         "@type": "Organization",
         name: founder.pmpIssuer,
+        url: founder.pmiUrl,
       },
       url: founder.pmpVerifyUrl,
     },
-    url: founder.pmpVerifyUrl,
+  }
+}
+
+export function companyProfileJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `${siteName} company profiles`,
+    description:
+      "Corporate profile, capability statement, and one-page introduction for Xtrafriq Tech Consult.",
+    url: absoluteUrl("/company-profile"),
+    isPartOf: { "@id": websiteId() },
+    about: { "@id": organizationId() },
+    inLanguage: "en",
+    hasPart: COMPANY_PROFILE_DOCS.map((doc) => ({
+      "@type": "DigitalDocument",
+      name: doc.title,
+      encodingFormat: "application/pdf",
+      url: absoluteUrl(doc.pdf),
+    })),
   }
 }
 

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 import { allPosts, latestPostDate } from "@/lib/blog-posts"
+import { COMPANY_PROFILE_DOCS } from "@/lib/company-profile"
 import { SERVICES } from "@/lib/services"
 import { absoluteUrl, marketingContentUpdatedAt, policyUpdatedAt } from "@/lib/site"
 
@@ -27,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: absoluteUrl("/privacy"), lastModified: policy, changeFrequency: "yearly", priority: 0.3 },
     { url: absoluteUrl("/terms"), lastModified: policy, changeFrequency: "yearly", priority: 0.3 },
+    ...COMPANY_PROFILE_DOCS.map((doc) => ({
+      url: absoluteUrl(doc.pdf),
+      lastModified: marketing,
+      changeFrequency: "yearly" as const,
+      priority: 0.4,
+    })),
   ]
 
   const blogRoutes: MetadataRoute.Sitemap = allPosts.map((post) => ({
