@@ -73,8 +73,8 @@ export const logoImage = {
 export const marketingContentUpdatedAt = "2026-09-16"
 
 /** Privacy / terms copy last reviewed. */
-export const policyUpdatedAt = "2026-01-15"
-export const policyUpdatedLabel = "15 January 2026"
+export const policyUpdatedAt = "2026-12-09"
+export const policyUpdatedLabel = "9 December 2026"
 
 export function absoluteUrl(path = "/"): string {
   if (!path || path === "/") return siteUrl

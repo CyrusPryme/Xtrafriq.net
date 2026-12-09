@@ -3,8 +3,10 @@ import type { Metadata } from "next"
 import { Geist, Geist_Mono, Syne } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { AuthProvider } from "@/components/auth-provider"
+import { GoogleAnalytics } from "@/components/google-analytics"
 import { ThemeProvider } from "@/components/theme-provider"
 import { JsonLd } from "@/components/json-ld"
+import { getGoogleAnalyticsId } from "@/lib/analytics"
 import { founderJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/json-ld"
 import { founder } from "@/lib/credentials"
 import { defaultDescription, defaultTitle, siteName, siteUrl, socialImage } from "@/lib/site"
@@ -68,6 +70,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const googleAnalyticsId = getGoogleAnalyticsId()
+
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable} ${syne.variable}`} suppressHydrationWarning>
       <body className={`${geist.className} antialiased`}>
@@ -80,6 +84,7 @@ export default function RootLayout({
           </AuthProvider>
         </ThemeProvider>
         <Analytics />
+        {googleAnalyticsId ? <GoogleAnalytics gaId={googleAnalyticsId} /> : null}
       </body>
     </html>
   )

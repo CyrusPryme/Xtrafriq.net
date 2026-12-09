@@ -53,6 +53,25 @@ export default function PrivacyPolicy() {
             </section>
 
             <section>
+              <h2 className="text-xl font-semibold text-foreground mb-3">Website analytics</h2>
+              <p className="leading-relaxed">
+                We use Google Analytics to understand how visitors use this website, such as which pages are
+                viewed and which sites refer traffic. Google may set cookies or similar technologies and process
+                usage data on our behalf. IP addresses are anonymized where the product allows it. You can
+                opt out with the{" "}
+                <a
+                  href="https://tools.google.com/dlpage/gaoptout"
+                  className="text-primary hover:underline"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Google Analytics opt-out browser add-on
+                </a>
+                . We may also use Vercel Analytics, which records page views without advertising cookies.
+              </p>
+            </section>
+
+            <section>
               <h2 className="text-xl font-semibold text-foreground mb-3">Information Sharing</h2>
               <p className="leading-relaxed">
                 We do not sell, trade, or otherwise transfer your personal information to third parties 
