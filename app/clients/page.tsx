@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/site"
 export const metadata = pageMetadata({
   title: "Client Portfolio",
   description:
-    "Selected delivery work with organisations such as iSTC Ghana, GIZ, KTZ, and MyAfriqueMart—platforms, programmes, and Product Management-Led Technology Delivery.",
+    "Selected delivery work with iSTC Ghana, GIZ, CEIBS Alumni, DistroGH, EST Logistics, and others—platforms and Product Management-Led Technology Delivery from Accra.",
   path: "/clients",
 })
 

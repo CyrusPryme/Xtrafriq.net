@@ -52,7 +52,7 @@ export const siteName = "Xtrafriq Tech Consult"
 export const defaultTitle = "Xtrafriq Tech Consult | Product Management & Technology Consulting"
 
 export const defaultDescription =
-  "Product Management & Technology Consulting Company. We design, build and deliver digital products and technology systems that help organisations operate, grow and scale."
+  "Accra-based Product Management & Technology Consulting Company. PMP-certified delivery of digital products and technology systems that help organisations operate, grow and scale."
 
 /** Default social share image: landscape 1200x630, not the square logo. */
 export const defaultOgImage = {
@@ -70,7 +70,7 @@ export const logoImage = {
 } as const
 
 /** Last meaningful marketing-content update (not deploy time). */
-export const marketingContentUpdatedAt = "2026-09-16"
+export const marketingContentUpdatedAt = "2026-10-22"
 
 /** Privacy / terms copy last reviewed. */
 export const policyUpdatedAt = "2026-01-15"
@@ -116,7 +116,8 @@ export function pageMetadata(opts: {
   type?: "website" | "article"
 }): Metadata {
   const url = absoluteUrl(opts.path)
-  const ogTitle = opts.ogTitle ?? `${opts.title} | ${siteName}`
+  const ogTitle =
+    opts.ogTitle ?? (opts.title.includes(siteName) ? opts.title : `${opts.title} | ${siteName}`)
   const image = socialImage(opts.image)
 
   return {

@@ -23,8 +23,8 @@ const overlay = Buffer.from(`<svg width="${width}" height="${height}" viewBox="0
   </defs>
   <rect width="100%" height="100%" fill="url(#g)"/>
   <text x="72" y="470" fill="#ffffff" font-size="40" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-weight="700">Xtrafriq Tech Consult</text>
-  <text x="72" y="522" fill="#d7ecec" font-size="26" font-family="DejaVu Sans, Liberation Sans, sans-serif">Product management and tech services from Accra</text>
-  <text x="72" y="564" fill="#e0b84c" font-size="20" font-family="DejaVu Sans, Liberation Sans, sans-serif">Digital products that scale</text>
+  <text x="72" y="522" fill="#d7ecec" font-size="24" font-family="DejaVu Sans, Liberation Sans, sans-serif">Product Management &amp; Technology Consulting</text>
+  <text x="72" y="564" fill="#e0b84c" font-size="20" font-family="DejaVu Sans, Liberation Sans, sans-serif">Digital products that scale — Accra</text>
 </svg>`)
 
 const [base, logo] = await Promise.all([

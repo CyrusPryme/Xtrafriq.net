@@ -5,13 +5,13 @@ import { JsonLd } from "@/components/json-ld"
 import { PmpBadge } from "@/components/pmp-badge"
 import { PmpValidityLogos } from "@/components/pmp-validity-logos"
 import { founder } from "@/lib/credentials"
-import { breadcrumbJsonLd } from "@/lib/json-ld"
+import { breadcrumbJsonLd, companyProfileJsonLd } from "@/lib/json-ld"
 import { pageMetadata } from "@/lib/site"
 
 export const metadata = pageMetadata({
-  title: "Company Profile",
+  title: "Company Profiles",
   description:
-    "Download Xtrafriq Tech Consult company profiles: a corporate profile, a two-page capability statement for tenders, and a one-page introduction.",
+    "Download Xtrafriq Tech Consult's corporate profile, capability statement, and one-pager for tenders, proposals, and partnerships. PMP-led Product Management & Technology Consulting from Accra.",
   path: "/company-profile",
 })
 
@@ -25,6 +25,7 @@ export default function CompanyProfilePage() {
           { name: "Company profile", path: "/company-profile" },
         ])}
       />
+      <JsonLd id="ld-company-profile" data={companyProfileJsonLd()} />
       <Header />
       <main className="pt-24 pb-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

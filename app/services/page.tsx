@@ -9,9 +9,9 @@ import { SERVICES } from "@/lib/services"
 import { pageMetadata } from "@/lib/site"
 
 export const metadata = pageMetadata({
-  title: "Product & Tech Services",
+  title: "Consulting Services",
   description:
-    "Product strategy, project delivery, enterprise platforms, app development, cybersecurity, cloud, and agile enablement—Product Management-Led Technology Delivery for organisations that need to ship.",
+    "Product strategy, project delivery, enterprise platforms, app development, cybersecurity, cloud, and agile enablement from an Accra Product Management & Technology Consulting Company.",
   path: "/services",
 })
 
